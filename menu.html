@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Menu | Vasam Vantalu - Heritage Modernity</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(200, 155, 60, 0.1);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#3d2c2a",
+            "surface-tint": "#b52619",
+            "secondary": "#7b5900",
+            "on-error": "#ffffff",
+            "surface": "#fff8f6",
+            "outline": "#8e706b",
+            "on-surface": "#261816",
+            "error-container": "#ffdad6",
+            "primary-container": "#8b0000",
+            "tertiary-fixed": "#f7dcdc",
+            "inverse-on-surface": "#ffedea",
+            "on-primary-fixed": "#410000",
+            "on-secondary-fixed": "#261900",
+            "surface-bright": "#fff8f6",
+            "surface-container": "#ffe9e6",
+            "on-background": "#261816",
+            "secondary-fixed": "#ffdea4",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#dac1c0",
+            "error": "#ba1a1a",
+            "on-tertiary-container": "#c2a9a9",
+            "surface-container-low": "#fff0ee",
+            "surface-container-lowest": "#ffffff",
+            "secondary-container": "#fcca66",
+            "tertiary-container": "#503e3e",
+            "outline-variant": "#e3beb8",
+            "primary-fixed": "#ffdad4",
+            "on-tertiary-fixed": "#261818",
+            "surface-container-highest": "#f8dcd8",
+            "surface-container-high": "#fee2dd",
+            "secondary-fixed-dim": "#f0bf5c",
+            "background": "#fff8f6",
+            "on-primary-container": "#ff907f",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#554242",
+            "tertiary": "#382828",
+            "on-primary-fixed-variant": "#920703",
+            "primary": "#610000",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#f8dcd8",
+            "on-secondary-container": "#755400",
+            "on-surface-variant": "#5a403c",
+            "surface-dim": "#efd4d0",
+            "on-secondary-fixed-variant": "#5d4200",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#ffb4a8",
+            "primary-fixed-dim": "#ffb4a8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "base": "8px",
+            "md": "24px",
+            "sm": "12px",
+            "margin-mobile": "16px",
+            "xl": "80px",
+            "container-max": "1280px",
+            "gutter": "24px",
+            "lg": "48px",
+            "xs": "4px"
+          },
+          "fontFamily": {
+            "headline-md": ["EB Garamond"],
+            "display-lg-mobile": ["EB Garamond"],
+            "display-lg": ["EB Garamond"],
+            "headline-lg": ["EB Garamond"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "caption": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+            "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+            "display-lg": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+            "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "label-md": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+  <script src="shared.js"></script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-container/50 overflow-x-hidden">
+  <!-- Top App Bar -->
+  <header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile py-base bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md shadow-sm border-b border-outline-variant/10">
+    <div class="flex items-center gap-sm">
+      <a href="index.html" class="material-symbols-outlined text-primary hover:bg-primary-container/10 p-2 rounded-full duration-200" data-icon="arrow_back">arrow_back</a>
+      <span class="font-label-md text-label-md text-on-surface-variant">Hyderabad, TS</span>
+    </div>
+    <a href="index.html" class="font-display-lg-mobile text-display-lg-mobile font-semibold text-primary">Vasam Vantalu</a>
+    <div class="flex items-center gap-sm">
+      <a href="checkout.html" class="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary-container/10 transition-colors active:scale-95 duration-200">
+        <span class="material-symbols-outlined text-primary" data-icon="shopping_bag">shopping_bag</span>
+        <span id="cart-badge-header" class="absolute -top-1 -right-1 bg-secondary text-on-secondary text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold border-2 border-surface hidden">0</span>
+      </a>
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary-container/10 transition-colors active:scale-95 duration-200">
+        <span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+      </button>
+    </div>
+  </header>
+  
+  <main class="pt-24 pb-32">
+    <!-- Hero Search Section -->
+    <section class="px-margin-mobile max-w-container-max mx-auto mb-lg">
+      <div>
+        <h2 class="font-headline-lg text-headline-lg text-primary mb-md">Our Heritage Menu</h2>
+        <div class="relative max-w-xl">
+          <input id="search-input" oninput="filterMenu()" class="w-full bg-surface-container-low border-none border-b border-outline-variant focus:ring-0 focus:border-primary text-body-md py-4 pl-12 rounded-xl transition-all" placeholder="Search for Pulao, Curries or Desserts..." type="text"/>
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Category Tabs -->
+    <section class="mb-md">
+      <div id="category-tabs" class="flex overflow-x-auto no-scrollbar gap-sm px-margin-mobile max-w-container-max mx-auto">
+        <button onclick="selectCategory('All')" class="category-tab flex-shrink-0 px-6 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-transform bg-primary-container text-on-primary-container">All Items</button>
+        <button onclick="selectCategory('Veg Curries')" class="category-tab flex-shrink-0 px-6 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-transform bg-surface-container-high text-on-surface-variant hover:bg-primary-container/10">Veg Curries</button>
+        <button onclick="selectCategory('Rice & Pula')" class="category-tab flex-shrink-0 px-6 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-transform bg-surface-container-high text-on-surface-variant hover:bg-primary-container/10">Rice &amp; Pulao</button>
+        <button onclick="selectCategory('Snacks')" class="category-tab flex-shrink-0 px-6 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-transform bg-surface-container-high text-on-surface-variant hover:bg-primary-container/10">Snacks</button>
+        <button onclick="selectCategory('Non-Veg')" class="category-tab flex-shrink-0 px-6 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-transform bg-surface-container-high text-on-surface-variant hover:bg-primary-container/10">Non-Veg</button>
+        <button onclick="selectCategory('Desserts')" class="category-tab flex-shrink-0 px-6 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-transform bg-surface-container-high text-on-surface-variant hover:bg-primary-container/10">Desserts</button>
+      </div>
+    </section>
+    
+    <!-- Product Grid -->
+    <section class="px-margin-mobile max-w-container-max mx-auto">
+      <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+  </main>
+  
+  <!-- Floating Action Button: Cart -->
+  <a href="checkout.html" class="fixed bottom-24 right-8 z-[70] bg-primary text-on-primary p-4 rounded-full shadow-2xl active:scale-90 transition-transform flex items-center gap-2 group">
+    <div class="relative">
+      <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+      <span id="cart-badge-header" class="absolute -top-2 -right-2 bg-secondary-container text-on-secondary-container text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold border-2 border-primary hidden">0</span>
+    </div>
+    <span class="font-label-md text-label-md pr-2 hidden group-hover:block transition-all">View Cart</span>
+  </a>
+  
+  <!-- Bottom Navigation Bar (Mobile Only) -->
+  <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-xl border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-all" href="index.html">
+      <span class="material-symbols-outlined" data-icon="home">home</span>
+      <span class="font-label-md text-label-md">Home</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 transition-all" href="menu.html">
+      <span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+      <span class="font-label-md text-label-md">Menu</span>
+    </a>
+    <a class="relative flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-all" href="checkout.html">
+      <div class="relative">
+        <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+        <span id="cart-badge-header" class="absolute -top-1 -right-1 bg-primary-container text-on-primary-container text-[8px] w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+      </div>
+      <span class="font-label-md text-label-md">Cart</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-all" href="admin.html">
+      <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+      <span class="font-label-md text-label-md">Admin</span>
+    </a>
+  </nav>
+  
+  <!-- Footer -->
+  <footer class="w-full px-margin-mobile py-lg flex flex-col gap-md bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant">
+    <div class="max-w-container-max mx-auto w-full flex flex-col md:flex-row justify-between items-center gap-md">
+      <div class="flex flex-col items-center md:items-start">
+        <span class="font-headline-md text-headline-md text-primary">Vasam Vantalu</span>
+        <p class="font-caption text-caption text-on-surface-variant max-w-xs text-center md:text-left">Bringing the authentic taste of tradition to your modern table.</p>
+      </div>
+      <div class="flex gap-md">
+        <a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors hover:underline underline-offset-4" href="index.html">About Us</a>
+        <a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors hover:underline underline-offset-4" href="checkout.html">Privacy Policy</a>
+        <a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors hover:underline underline-offset-4" href="admin.html">Contact</a>
+      </div>
+    </div>
+    <div class="border-t border-outline-variant/10 pt-md text-center">
+      <p class="font-caption text-caption text-on-surface-variant">© 2024 Vasam Vantalu. Heritage Modernity in every bite.</p>
+    </div>
+  </footer>
+  
+  <script>
+    let currentCategory = 'All';
+    let searchQuery = '';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Parse parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const categoryParam = urlParams.get('category');
+      const searchParam = urlParams.get('search');
+      
+      if (categoryParam) {
+        currentCategory = categoryParam;
+        updateCategoryTabStyles();
+      }
+      if (searchParam) {
+        searchQuery = searchParam;
+        document.getElementById('search-input').value = searchParam;
+      }
+      
+      filterMenu();
+    });
+
+    function selectCategory(category) {
+      currentCategory = category;
+      updateCategoryTabStyles();
+      filterMenu();
+    }
+
+    function updateCategoryTabStyles() {
+      const tabs = document.querySelectorAll('.category-tab');
+      tabs.forEach(tab => {
+        const text = tab.innerText.trim();
+        const isMatched = (currentCategory === 'All' && text === 'All Items') || 
+                          (currentCategory !== 'All' && text.toLowerCase().includes(currentCategory.split(' ')[0].toLowerCase()));
+        
+        if (isMatched) {
+          tab.className = 'category-tab flex-shrink-0 px-6 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-transform bg-primary-container text-on-primary-container';
+        } else {
+          tab.className = 'category-tab flex-shrink-0 px-6 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-transform bg-surface-container-high text-on-surface-variant hover:bg-primary-container/10';
+        }
+      });
+    }
+
+    function filterMenu() {
+      searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+      const allProducts = getProducts();
+      
+      const filtered = allProducts.filter(product => {
+        const matchesSearch = product.name.toLowerCase().includes(searchQuery) || 
+                              product.description.toLowerCase().includes(searchQuery);
+        
+        let matchesCategory = true;
+        if (currentCategory !== 'All') {
+          // Soft matching for category
+          if (currentCategory.includes('Rice')) {
+            matchesCategory = product.category.includes('Rice') || product.category.includes('Pulao');
+          } else {
+            matchesCategory = product.category.toLowerCase().includes(currentCategory.toLowerCase());
+          }
+        }
+        
+        return matchesSearch && matchesCategory;
+      });
+      
+      renderGrid(filtered);
+    }
+
+    function renderGrid(products) {
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = '';
+      
+      if (products.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-5xl opacity-40 mb-2">sentiment_dissatisfied</span>
+            <p class="font-headline-md">No dishes found matching your criteria.</p>
+            <button onclick="resetFilters()" class="text-primary font-bold underline mt-2 hover:opacity-80">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+      
+      products.forEach(product => {
+        const isVeg = product.type.toUpperCase() === 'VEG';
+        const badgeColor = isVeg ? 'bg-green-600' : 'bg-primary';
+        
+        // Check if item has a custom badge or Bestseller
+        let cardBadge = '';
+        if (product.id === 'chicken_biryani' || product.id === 'mutton_biryani') {
+          cardBadge = `<div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/60 to-transparent">
+                         <span class="inline-block bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-sm">BESTSELLER</span>
+                       </div>`;
+        } else if (product.id === 'paneer_masala') {
+          cardBadge = `<div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/60 to-transparent">
+                         <span class="inline-block bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-sm">CHEF SPECIAL</span>
+                       </div>`;
+        }
+
+        const card = document.createElement('article');
+        card.className = 'group glass-card rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="relative h-64 overflow-hidden bg-surface-container">
+              ${product.image ? `
+                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="${product.image}"/>
+              ` : `
+                <div class="w-full h-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary/20 scale-[5]">restaurant</span>
+                </div>
+              `}
+              <div class="absolute top-4 right-4 ${badgeColor} text-white text-[10px] px-3 py-1 rounded-full font-bold flex items-center gap-1 shadow-md">
+                <span class="w-2 h-2 rounded-full bg-white"></span> ${product.type.toUpperCase()}
+              </div>
+              ${cardBadge}
+            </div>
+            <div class="p-md">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-headline-md text-headline-md text-primary">${product.name}</h3>
+                <span class="font-bold text-primary">₹${product.price}/${product.unit}</span>
+              </div>
+              <p class="text-on-surface-variant text-body-md line-clamp-2 mb-md">${product.description}</p>
+            </div>
+          </div>
+          <div class="px-md pb-md">
+            <div class="flex items-center justify-between mt-auto pt-2 border-t border-outline-variant/10">
+              <div class="flex items-center bg-surface-container-high rounded-lg p-1">
+                <button class="w-8 h-8 flex items-center justify-center hover:bg-primary-container/10 rounded transition-colors text-primary" onclick="adjustQtyInput('${product.id}', -1)">
+                  <span class="material-symbols-outlined text-sm">remove</span>
+                </button>
+                <input id="qty-${product.id}" class="w-12 bg-transparent border-none text-center font-bold text-on-surface focus:ring-0 p-0" min="1" type="number" value="1"/>
+                <button class="w-8 h-8 flex items-center justify-center hover:bg-primary-container/10 rounded transition-colors text-primary" onclick="adjustQtyInput('${product.id}', 1)">
+                  <span class="material-symbols-outlined text-sm">add</span>
+                </button>
+              </div>
+              <button onclick="handleAddToCart('${product.id}', this)" class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md shadow-lg shadow-primary/20 hover:bg-primary-container hover:shadow-primary/40 active:scale-95 transition-all">
+                ADD TO CART
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function adjustQtyInput(productId, amount) {
+      const input = document.getElementById(`qty-${productId}`);
+      if (input) {
+        let val = parseInt(input.value) + amount;
+        if (val < 1) val = 1;
+        input.value = val;
+      }
+    }
+
+    function handleAddToCart(productId, btn) {
+      const input = document.getElementById(`qty-${productId}`);
+      const qty = input ? parseInt(input.value) : 1;
+      addToCart(productId, qty);
+      
+      // Reset input back to 1
+      if (input) input.value = 1;
+
+      // Feedback animation
+      const originalText = btn.innerText;
+      btn.innerText = 'ADDED ✓';
+      btn.classList.replace('bg-primary', 'bg-green-600');
+      setTimeout(() => {
+        btn.innerText = originalText;
+        btn.classList.replace('bg-green-600', 'bg-primary');
+      }, 1500);
+    }
+
+    function resetFilters() {
+      currentCategory = 'All';
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      updateCategoryTabStyles();
+      filterMenu();
+    }
+  </script>
+</body>
+</html>

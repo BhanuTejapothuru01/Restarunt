@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vasam Vantalu | Heritage Modernity</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#3d2c2a",
+                    "surface-tint": "#b52619",
+                    "secondary": "#7b5900",
+                    "on-error": "#ffffff",
+                    "surface": "#fff8f6",
+                    "outline": "#8e706b",
+                    "on-surface": "#261816",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#8b0000",
+                    "tertiary-fixed": "#f7dcdc",
+                    "inverse-on-surface": "#ffedea",
+                    "on-primary-fixed": "#410000",
+                    "on-secondary-fixed": "#261900",
+                    "surface-bright": "#fff8f6",
+                    "surface-container": "#ffe9e6",
+                    "on-background": "#261816",
+                    "secondary-fixed": "#ffdea4",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#dac1c0",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#c2a9a9",
+                    "surface-container-low": "#fff0ee",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#fcca66",
+                    "tertiary-container": "#503e3e",
+                    "outline-variant": "#e3beb8",
+                    "primary-fixed": "#ffdad4",
+                    "on-tertiary-fixed": "#261818",
+                    "surface-container-highest": "#f8dcd8",
+                    "surface-container-high": "#fee2dd",
+                    "secondary-fixed-dim": "#f0bf5c",
+                    "background": "#fff8f6",
+                    "on-primary-container": "#ff907f",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#554242",
+                    "tertiary": "#382828",
+                    "on-primary-fixed-variant": "#920703",
+                    "primary": "#610000",
+                    "on-surface-variant": "#5a403c",
+                    "surface-dim": "#efd4d0",
+                    "on-secondary-fixed-variant": "#5d4200",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#ffb4a8",
+                    "primary-fixed-dim": "#ffb4a8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "md": "24px",
+                    "sm": "12px",
+                    "margin-mobile": "16px",
+                    "xl": "80px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "lg": "48px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["EB Garamond", "serif"],
+                    "display-lg-mobile": ["EB Garamond", "serif"],
+                    "display-lg": ["EB Garamond", "serif"],
+                    "headline-lg": ["EB Garamond", "serif"],
+                    "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+                    "caption": ["Plus Jakarta Sans", "sans-serif"],
+                    "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                    "label-md": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "display-lg": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+
+      .glass-card {
+        background: rgba(255, 248, 246, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(200, 155, 60, 0.1);
+      }
+
+      .animate-reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reveal-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .btn-primary-red {
+        background-color: #610000;
+        color: #ffdea4;
+        transition: all 0.3s ease;
+      }
+      .btn-primary-red:hover {
+        background-color: #8b0000;
+        box-shadow: 0 0 15px rgba(139, 0, 0, 0.4);
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary-gold {
+        border: 1px solid #7b5900;
+        background-color: #fff8f6;
+        color: #7b5900;
+        transition: all 0.3s ease;
+      }
+      .btn-secondary-gold:hover {
+        background-color: #fcca66;
+        color: #261900;
+        transform: translateY(-2px);
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile py-base bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-outline-variant/10 shadow-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="location_on">location_on</span>
+<span class="font-display-lg-mobile text-[24px] md:text-display-lg-mobile font-semibold text-primary dark:text-primary-fixed">Vasam Vantalu</span>
+</div>
+<nav class="hidden md:flex gap-lg">
+<a class="text-primary dark:text-primary-fixed font-bold font-label-md hover:bg-primary-container/10 transition-colors px-4 py-2 rounded-lg" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-md hover:bg-primary-container/10 transition-colors px-4 py-2 rounded-lg" href="#">Menu</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-md hover:bg-primary-container/10 transition-colors px-4 py-2 rounded-lg" href="#">Orders</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-md hover:bg-primary-container/10 transition-colors px-4 py-2 rounded-lg" href="#">Catering</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed active:scale-95 duration-200" data-icon="notifications">notifications</button>
+<button class="md:hidden material-symbols-outlined text-primary" data-icon="menu">menu</button>
+</div>
+</header>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative h-[85vh] w-full overflow-hidden flex items-center">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCncltuFciPJ6-okFFZ6dKK1XAMX0KPL5tmcY2-WnZTDdpaccgMOF2YJdjcd2dYxbZdRTsuVqW8FYNNeV3Z867K7HzPfFvnPaDfBYWhUN-JrkwouJSeutWu__nMRRTg3-ToiAJ7IMglCtagdnFdtGHQGsuaM4AyLR8upSGcRcpO1usB4CTPT5bILwgiVTkLlUas1Gm4IVF2-ReJ-m6TgY2AXz_SQobsUVXxlyHouqiiAo7JM12gq8WwuVmP-ZRKflka-ewQE8KJblsv')"></div>
+</div>
+<div class="container mx-auto px-margin-mobile relative z-20 max-w-container-max">
+<div class="max-w-2xl animate-reveal" id="hero-content">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-surface-container-lowest leading-tight mb-md">
+                        Heritage Modernity in every bite
+                    </h1>
+<p class="font-body-lg text-surface-container-low mb-lg">
+                        Experience the royal flavors of legendary South Indian culinary traditions, crafted with modern precision and premium ingredients.
+                    </p>
+<div class="flex flex-wrap gap-md">
+<button class="btn-primary-red px-xl h-14 rounded-full font-label-md flex items-center justify-center gap-sm">
+                            Order Now
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="btn-secondary-gold px-xl h-14 rounded-full font-label-md">
+                            View Menu
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Search Bar Section -->
+<section class="relative -mt-10 z-30 px-margin-mobile">
+<div class="max-w-3xl mx-auto glass-card p-4 rounded-full shadow-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary pl-4" data-icon="search">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface font-body-md placeholder:text-outline-variant" placeholder="Search for Biryani, Paneer, or Curries..." type="text"/>
+<button class="bg-primary text-on-primary px-lg py-3 rounded-full font-label-md active:scale-95 transition-transform">Find</button>
+</div>
+</section>
+<!-- Featured Categories -->
+<section class="py-xl container mx-auto px-margin-mobile max-w-container-max">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<span class="text-secondary font-label-md uppercase tracking-widest">Our Specialties</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-xs">Featured Categories</h2>
+</div>
+<button class="text-primary font-label-md flex items-center gap-xs hover:underline">
+                    See All <span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md animate-reveal">
+<!-- Veg Curries -->
+<div class="group flex flex-col items-center p-md bg-surface-container-low rounded-xl hover:bg-secondary-container transition-colors cursor-pointer text-center">
+<div class="w-20 h-20 bg-surface-container-highest rounded-full flex items-center justify-center mb-sm group-hover:bg-surface duration-300">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="eco">eco</span>
+</div>
+<span class="font-label-md text-on-surface">Veg Curries</span>
+</div>
+<!-- Non-Veg -->
+<div class="group flex flex-col items-center p-md bg-surface-container-low rounded-xl hover:bg-secondary-container transition-colors cursor-pointer text-center">
+<div class="w-20 h-20 bg-surface-container-highest rounded-full flex items-center justify-center mb-sm group-hover:bg-surface duration-300">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="restaurant">restaurant</span>
+</div>
+<span class="font-label-md text-on-surface">Non-Veg</span>
+</div>
+<!-- Snacks -->
+<div class="group flex flex-col items-center p-md bg-surface-container-low rounded-xl hover:bg-secondary-container transition-colors cursor-pointer text-center">
+<div class="w-20 h-20 bg-surface-container-highest rounded-full flex items-center justify-center mb-sm group-hover:bg-surface duration-300">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="fastfood">fastfood</span>
+</div>
+<span class="font-label-md text-on-surface">Snacks</span>
+</div>
+<!-- Desserts -->
+<div class="group flex flex-col items-center p-md bg-surface-container-low rounded-xl hover:bg-secondary-container transition-colors cursor-pointer text-center">
+<div class="w-20 h-20 bg-surface-container-highest rounded-full flex items-center justify-center mb-sm group-hover:bg-surface duration-300">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="icecream">icecream</span>
+</div>
+<span class="font-label-md text-on-surface">Desserts</span>
+</div>
+</div>
+</section>
+<!-- Best Sellers (Bento Style) -->
+<section class="py-xl bg-surface-container-low/50 overflow-hidden">
+<div class="container mx-auto px-margin-mobile max-w-container-max">
+<div class="text-center mb-xl">
+<h2 class="font-headline-lg text-display-lg-mobile text-primary">Chef's Signature Selections</h2>
+<p class="text-on-surface-variant max-w-xl mx-auto mt-sm">Our most-loved heritage recipes, prepared with authentic spices and passed-down techniques.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter items-center">
+<!-- Biryani Card -->
+<div class="bg-surface p-base rounded-xl shadow-sm border border-outline-variant/10 animate-reveal">
+<div class="relative overflow-hidden rounded-xl aspect-[4/3]">
+<img alt="Biryani" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxo5KBOlinJL9U16M3QAKMm7KubKYIXabWGSm56MsJGdbClFIvqUjZE8HPk2OhghA3nnLoyLj0PYuQnmnF62A-7x1v6YUyacxQdsVVtFDr2q6a-ZN3eARA5ROxFL2_3SlgTz_GbSZbDz33Hf55pgCAIB_cWGYFSfNOtHnwQq4EZ9EhxxJMaNSJVUiw4wLKH_ON1WmoCorhTqElOhGSWua4MYTdoAXkQI69-U3b3VhYGxdly0qEjfM8JG9iWuo87c2Nv9uX2V_uaRc_"/>
+<div class="absolute top-4 right-4 bg-secondary text-on-secondary px-4 py-1 rounded-full font-label-md shadow-lg">Bestseller</div>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-center mb-xs">
+<h3 class="font-headline-md text-primary">Chicken Dum Biryani</h3>
+<span class="font-headline-md text-secondary">₹450</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-md">Slow-cooked aromatic basmati rice layered with succulent chicken and hand-ground spices in a traditional clay pot.</p>
+<button class="w-full btn-primary-red py-3 rounded-lg flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span> Add to Cart
+                            </button>
+</div>
+</div>
+<!-- Paneer Card -->
+<div class="bg-surface p-base rounded-xl shadow-sm border border-outline-variant/10 animate-reveal" style="transition-delay: 150ms;">
+<div class="relative overflow-hidden rounded-xl aspect-[4/3]">
+<img alt="Paneer Butter Masala" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0JTpEMWXROTjSI3yobmEcHm_j6pGbGt3u8DmNlh32C2HEKFoQ6vTB_JSQ1GwtyV9ScRBustKeatg_thnqyJlw67Pfe9yK6lY5ICVcg3bfWt91AIaHo7Nfhb1uNjYZ5B1s4vgMF6gsbVA_9i28jF32qDd6MXLqyNMUqJQeDx_-vN-sj8_68-UF5g3ngMn7VX1HYbHEdpdI_7-Kjf4UOUHKMs0IaPszBnheV0sWrs9bWDJBK0bP6mwGMd5Qki24N2SCvyBawizlizvg"/>
+<div class="absolute top-4 right-4 bg-secondary text-on-secondary px-4 py-1 rounded-full font-label-md shadow-lg">Chef Special</div>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-center mb-xs">
+<h3 class="font-headline-md text-primary">Paneer Butter Masala</h3>
+<span class="font-headline-md text-secondary">₹380</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-md">Creamy cottage cheese cubes simmered in a rich tomato-butter gravy with a hint of toasted kasuri methi.</p>
+<button class="w-full btn-primary-red py-3 rounded-lg flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span> Add to Cart
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="py-xl container mx-auto px-margin-mobile max-w-container-max text-center">
+<h2 class="font-headline-lg text-headline-lg mb-xl">The Vasam Vantalu Promise</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-xl">
+<div class="flex flex-col items-center animate-reveal">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl" data-icon="verified">verified</span>
+</div>
+<h3 class="font-headline-md mb-sm">Authentic Heritage</h3>
+<p class="text-on-surface-variant font-body-md">Recipes passed down through generations, staying true to traditional South Indian spices.</p>
+</div>
+<div class="flex flex-col items-center animate-reveal" style="transition-delay: 100ms;">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl" data-icon="clean_hands">clean_hands</span>
+</div>
+<h3 class="font-headline-md mb-sm">Hygienic Preparation</h3>
+<p class="text-on-surface-variant font-body-md">State-of-the-art kitchen facilities following rigorous quality and hygiene standards.</p>
+</div>
+<div class="flex flex-col items-center animate-reveal" style="transition-delay: 200ms;">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl" data-icon="speed">speed</span>
+</div>
+<h3 class="font-headline-md mb-sm">Swift Delivery</h3>
+<p class="text-on-surface-variant font-body-md">Optimized logistics ensuring your food arrives hot, fresh, and on time for every meal.</p>
+</div>
+</div>
+</section>
+<!-- Customer Reviews -->
+<section class="py-xl bg-primary text-on-primary">
+<div class="container mx-auto px-margin-mobile max-w-container-max">
+<div class="flex flex-col md:flex-row justify-between items-center gap-lg mb-xl">
+<div class="text-center md:text-left">
+<h2 class="font-headline-lg text-headline-lg text-on-primary-container">What Our Guests Say</h2>
+<p class="text-on-primary-container/80 mt-xs">The heartbeat of our service is your satisfaction.</p>
+</div>
+<div class="flex gap-sm">
+<button class="w-12 h-12 rounded-full border border-on-primary-container flex items-center justify-center hover:bg-on-primary-container hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-on-primary-container flex items-center justify-center hover:bg-on-primary-container hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Review 1 -->
+<div class="bg-primary-container p-lg rounded-2xl border border-on-primary-container/20">
+<div class="flex gap-xs mb-md">
+<span class="material-symbols-outlined text-secondary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-on-primary-container mb-lg italic">"The Biryani took me back to my childhood in Hyderabad. The spice level and the aroma are simply unmatched in the city."</p>
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-on-primary-container/20 flex items-center justify-center font-bold">AK</div>
+<div>
+<h4 class="font-label-md text-on-primary">Anjali Kapoor</h4>
+<p class="text-caption text-on-primary-container/60">Loyal Customer</p>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="bg-primary-container p-lg rounded-2xl border border-on-primary-container/20">
+<div class="flex gap-xs mb-md">
+<span class="material-symbols-outlined text-secondary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-on-primary-container mb-lg italic">"I ordered catering for my housewarming. The team was professional and the food was the highlight of the evening. Highly recommended!"</p>
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-on-primary-container/20 flex items-center justify-center font-bold">RV</div>
+<div>
+<h4 class="font-label-md text-on-primary">Rajesh Varma</h4>
+<p class="text-caption text-on-primary-container/60">Corporate Client</p>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="bg-primary-container p-lg rounded-2xl border border-on-primary-container/20">
+<div class="flex gap-xs mb-md">
+<span class="material-symbols-outlined text-secondary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-container" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary-container" data-icon="star" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+<p class="font-body-md text-on-primary-container mb-lg italic">"Best Paneer Butter Masala I've had in years. The texture was perfect and the gold-standard presentation makes a difference."</p>
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-on-primary-container/20 flex items-center justify-center font-bold">SM</div>
+<div>
+<h4 class="font-label-md text-on-primary">Sanya Malhotra</h4>
+<p class="text-caption text-on-primary-container/60">Food Blogger</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-margin-mobile py-lg flex flex-col gap-md bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant">
+<div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-xl">
+<div class="col-span-1 md:col-span-2">
+<span class="font-headline-md text-headline-md text-primary mb-sm block">Vasam Vantalu</span>
+<p class="text-on-surface-variant max-w-sm font-body-md">Bringing the rich culinary history of South India to your doorstep with modern elegance and timeless taste.</p>
+</div>
+<div>
+<h4 class="font-label-md mb-md text-primary">Quick Links</h4>
+<div class="flex flex-col gap-sm">
+<a class="text-on-surface-variant hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Menu</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Contact</a>
+</div>
+</div>
+<div>
+<h4 class="font-label-md mb-md text-primary">Connect</h4>
+<div class="flex gap-md">
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</a>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 pt-md mt-md text-center">
+<p class="font-caption text-caption text-on-surface-variant">© 2024 Vasam Vantalu. Heritage Modernity in every bite.</p>
+</div>
+</footer>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-xl border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-fixed-variant" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="text-label-md">Menu</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-fixed-variant" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="text-label-md">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-fixed-variant" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-md">Profile</span>
+</a>
+</nav>
+<!-- Floating Action Buttons -->
+<div class="fixed right-6 bottom-24 md:bottom-10 z-[100] flex flex-col gap-sm">
+<a class="w-14 h-14 bg-surface rounded-full shadow-lg flex items-center justify-center border border-secondary text-secondary hover:bg-secondary hover:text-on-secondary transition-all active:scale-90" href="tel:+1234567890">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</a>
+<a class="w-14 h-14 bg-[#25D366] text-white rounded-full shadow-lg flex items-center justify-center hover:opacity-90 transition-all active:scale-90" href="https://wa.me/1234567890">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+</a>
+</div>
+<script>
+        // Simple Intersection Observer for scroll reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Micro-interaction for hero buttons
+        const heroContent = document.getElementById('hero-content');
+        if (heroContent) {
+            heroContent.classList.add('reveal-visible');
+        }
+    </script>
+</body></html>

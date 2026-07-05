@@ -1,0 +1,48 @@
+[debug] [2026-07-05T09:03:53.867Z] ----------------------------------------------------------------------
+[debug] [2026-07-05T09:03:53.868Z] Command:       /usr/local/bin/node /Users/pothurubhanuteja/.npm/_npx/ba4f1959e38407b5/node_modules/.bin/firebase emulators:start --only hosting --project demo-vasam-vantalu
+[debug] [2026-07-05T09:03:53.868Z] CLI Version:   15.22.4
+[debug] [2026-07-05T09:03:53.868Z] Platform:      darwin
+[debug] [2026-07-05T09:03:53.868Z] Node Version:  v24.16.0
+[debug] [2026-07-05T09:03:53.868Z] Detected Agent: antigravity
+[debug] [2026-07-05T09:03:53.868Z] Time:          Sun Jul 05 2026 14:33:53 GMT+0530 (India Standard Time)
+[debug] [2026-07-05T09:03:53.868Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-07-05T09:03:53.869Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[info] i  emulators: Starting emulators: hosting {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: hosting"}}
+[info] i  emulators: Detected demo project ID "demo-vasam-vantalu", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail. {"metadata":{"emulator":{"name":"hub"},"message":"Detected demo project ID \"demo-vasam-vantalu\", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail."}}
+[debug] [2026-07-05T09:03:54.365Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[warn] ⚠  hosting: Hosting Emulator unable to start on port 5000, starting on 5002 instead. {"metadata":{"emulator":{"name":"hosting"},"message":"Hosting Emulator unable to start on port 5000, starting on 5002 instead."}}
+[debug] [2026-07-05T09:03:54.366Z] [hosting] Hosting Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-07-05T09:03:54.366Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"hosting":[{"address":"127.0.0.1","family":"IPv4","port":5002}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[debug] [2026-07-05T09:03:54.367Z] Write emulator hub locator at /var/folders/mh/jdrmd8jd03j16cny13t1g0040000gn/T/hub-demo-vasam-vantalu.json
+[debug] [2026-07-05T09:03:54.370Z] No OAuth tokens found
+[debug] [2026-07-05T09:03:54.370Z] No OAuth tokens found
+[debug] [2026-07-05T09:03:54.370Z] Unable to refresh auth: not yet authenticated.
+[info] ✔  hosting[demo-vasam-vantalu]: Local server: http://127.0.0.1:5002 {"metadata":{"emulator":{"name":"hosting"},"message":"Local server: http://127.0.0.1:5002"}}
+[warn] ⚠  emulators: The Emulator UI is not starting because none of the running emulators have a UI component. {"metadata":{"emulator":{"name":"hub"},"message":"The Emulator UI is not starting because none of the running emulators have a UI component."}}
+[debug] [2026-07-05T09:03:54.398Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: . If you are not running the Firebase SQL Connect VSCode extension, this is expected and not an issue.
+[info] 
+┌─────────────────────────────────────────────────────────────┐
+│ ✔  All emulators ready! It is now safe to connect your app. │
+└─────────────────────────────────────────────────────────────┘
+
+┌──────────┬────────────────┐
+│ Emulator │ Host:Port      │
+├──────────┼────────────────┤
+│ Hosting  │ 127.0.0.1:5002 │
+└──────────┴────────────────┘
+  Emulator Hub host: 127.0.0.1 port: 4400
+  Other reserved ports: 4500
+
+Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.
+ 
+[debug] [2026-07-05T09:03:56.888Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2026-07-05T09:03:56.889Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[info] i  hosting: 127.0.0.1 - - [05/Jul/2026:09:41:36 +0000] "GET /index.html HTTP/1.1" 200 - "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [05/Jul/2026:09:41:36 +0000] \"GET /index.html HTTP/1.1\" 200 - \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\""}}
+[info] i  hosting: 127.0.0.1 - - [05/Jul/2026:09:41:36 +0000] "GET /shared.js HTTP/1.1" 200 - "http://127.0.0.1:5002/index.html" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [05/Jul/2026:09:41:36 +0000] \"GET /shared.js HTTP/1.1\" 200 - \"http://127.0.0.1:5002/index.html\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\""}}
+[info] i  hosting: 127.0.0.1 - - [05/Jul/2026:09:41:37 +0000] "GET /favicon.ico HTTP/1.1" 404 150 "http://127.0.0.1:5002/index.html" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [05/Jul/2026:09:41:37 +0000] \"GET /favicon.ico HTTP/1.1\" 404 150 \"http://127.0.0.1:5002/index.html\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\""}}
+[info] i  hosting: 127.0.0.1 - - [05/Jul/2026:09:42:27 +0000] "GET /index.html HTTP/1.1" 200 - "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [05/Jul/2026:09:42:27 +0000] \"GET /index.html HTTP/1.1\" 200 - \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36\""}}
+[info] i  hosting: 127.0.0.1 - - [05/Jul/2026:09:42:27 +0000] "GET /shared.js HTTP/1.1" 200 - "http://127.0.0.1:5002/index.html" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [05/Jul/2026:09:42:27 +0000] \"GET /shared.js HTTP/1.1\" 200 - \"http://127.0.0.1:5002/index.html\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36\""}}
+[info] i  hosting: 127.0.0.1 - - [05/Jul/2026:09:42:31 +0000] "GET /favicon.ico HTTP/1.1" 404 150 "http://127.0.0.1:5002/index.html" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [05/Jul/2026:09:42:31 +0000] \"GET /favicon.ico HTTP/1.1\" 404 150 \"http://127.0.0.1:5002/index.html\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36\""}}
+[info] i  hosting: 127.0.0.1 - - [05/Jul/2026:09:42:39 +0000] "GET /menu.html HTTP/1.1" 200 - "http://127.0.0.1:5002/index.html" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [05/Jul/2026:09:42:39 +0000] \"GET /menu.html HTTP/1.1\" 200 - \"http://127.0.0.1:5002/index.html\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36\""}}
+[info] i  hosting: 127.0.0.1 - - [05/Jul/2026:09:42:51 +0000] "GET /checkout.html HTTP/1.1" 200 - "http://127.0.0.1:5002/menu.html" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [05/Jul/2026:09:42:51 +0000] \"GET /checkout.html HTTP/1.1\" 200 - \"http://127.0.0.1:5002/menu.html\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36\""}}

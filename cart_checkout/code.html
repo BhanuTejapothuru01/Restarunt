@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cart &amp; Checkout | Vasam Vantalu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "inverse-surface": "#3d2c2a",
+                "surface-tint": "#b52619",
+                "secondary": "#7b5900",
+                "on-error": "#ffffff",
+                "surface": "#fff8f6",
+                "outline": "#8e706b",
+                "on-surface": "#261816",
+                "error-container": "#ffdad6",
+                "primary-container": "#8b0000",
+                "tertiary-fixed": "#f7dcdc",
+                "inverse-on-surface": "#ffedea",
+                "on-primary-fixed": "#410000",
+                "on-secondary-fixed": "#261900",
+                "surface-bright": "#fff8f6",
+                "surface-container": "#ffe9e6",
+                "on-background": "#261816",
+                "secondary-fixed": "#ffdea4",
+                "on-primary": "#ffffff",
+                "tertiary-fixed-dim": "#dac1c0",
+                "error": "#ba1a1a",
+                "on-tertiary-container": "#c2a9a9",
+                "surface-container-low": "#fff0ee",
+                "surface-container-lowest": "#ffffff",
+                "secondary-container": "#fcca66",
+                "tertiary-container": "#503e3e",
+                "outline-variant": "#e3beb8",
+                "primary-fixed": "#ffdad4",
+                "on-tertiary-fixed": "#261818",
+                "surface-container-highest": "#f8dcd8",
+                "surface-container-high": "#fee2dd",
+                "secondary-fixed-dim": "#f0bf5c",
+                "background": "#fff8f6",
+                "on-primary-container": "#ff907f",
+                "on-error-container": "#93000a",
+                "on-tertiary-fixed-variant": "#554242",
+                "tertiary": "#382828",
+                "on-primary-fixed-variant": "#920703",
+                "primary": "#610000",
+                "on-tertiary": "#ffffff",
+                "surface-variant": "#f8dcd8",
+                "on-secondary-container": "#755400",
+                "on-surface-variant": "#5a403c",
+                "surface-dim": "#efd4d0",
+                "on-secondary-fixed-variant": "#5d4200",
+                "on-secondary": "#ffffff",
+                "inverse-primary": "#ffb4a8",
+                "primary-fixed-dim": "#ffb4a8"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "base": "8px",
+                "md": "24px",
+                "sm": "12px",
+                "margin-mobile": "16px",
+                "xl": "80px",
+                "container-max": "1280px",
+                "gutter": "24px",
+                "lg": "48px",
+                "xs": "4px"
+            },
+            "fontFamily": {
+                "headline-md": ["EB Garamond", "serif"],
+                "display-lg-mobile": ["EB Garamond", "serif"],
+                "display-lg": ["EB Garamond", "serif"],
+                "headline-lg": ["EB Garamond", "serif"],
+                "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+                "caption": ["Plus Jakarta Sans", "sans-serif"],
+                "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                "label-md": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            "fontSize": {
+                "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                "display-lg": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "label-md": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fff8f6;
+            color: #261816;
+            scroll-behavior: smooth;
+        }
+
+        .glass-header {
+            background: rgba(255, 248, 246, 0.8);
+            backdrop-filter: blur(12px);
+        }
+
+        .premium-card {
+            background: #ffffff;
+            border: 1px solid rgba(200, 155, 60, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .mandala-bullet::before {
+            content: '❋';
+            color: #7b5900;
+            margin-right: 8px;
+            font-size: 0.8em;
+        }
+
+        .btn-primary-red {
+            background-color: #610000;
+            color: #ffdea4;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-primary-red:hover {
+            background-color: #8b0000;
+            box-shadow: 0 0 15px rgba(139, 0, 0, 0.3);
+        }
+
+        .form-input-minimal {
+            border: none;
+            border-bottom: 1px solid #e3beb8;
+            background: transparent;
+            border-radius: 0;
+            transition: all 0.3s ease;
+        }
+
+        .form-input-minimal:focus {
+            outline: none;
+            border-bottom: 2px solid #610000;
+            box-shadow: none;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Subtle spice texture background overlay */
+        .spice-texture {
+            opacity: 0.03;
+            background-image: radial-gradient(#7b5900 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile py-base glass-header border-b border-outline-variant/10 shadow-sm">
+<div class="flex items-center gap-sm">
+<button class="active:scale-95 duration-200 text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-medium text-primary">Vasam Vantalu</h1>
+</div>
+<div class="flex items-center gap-md">
+<span class="hidden md:flex font-label-md text-label-md text-primary font-bold">Cart</span>
+<span class="material-symbols-outlined text-primary">notifications</span>
+</div>
+</header>
+<main class="relative pt-24 pb-32 px-margin-mobile max-w-container-max mx-auto overflow-hidden">
+<!-- Background decorative element -->
+<div class="absolute top-0 right-0 w-96 h-96 spice-texture -z-10 rounded-full"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Cart Items and Delivery Info -->
+<div class="lg:col-span-7 flex flex-col gap-lg">
+<!-- Section: Cart Items -->
+<section>
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-headline-lg text-headline-lg text-primary">Your Selection</h2>
+<span class="text-label-md font-label-md text-secondary uppercase tracking-widest">3 Items</span>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- Item 1 -->
+<div class="premium-card rounded-xl p-md flex gap-md items-center group">
+<div class="w-24 h-24 rounded-lg overflow-hidden shrink-0 shadow-sm">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A macro photograph of premium Hyderabadi Mutton Biryani presented in a traditional clay pot. The rice is long-grain basmati, perfectly separated, and layered with caramelized onions, saffron-infused yellow grains, and tender meat. Warm, golden lighting highlights the steam rising from the dish, set against a dark, rustic wooden background in a high-end Indian culinary style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuozbEGDb-YStEh3_RGf2IndXHRgftcW64ZvGVeSS4Kaf9lWmIuqzUbPnJ8RCjqtff1g-biVJDu_ZJLpzdTonZwDm7s_u3hyhBbMt1KXgQbCuyOGQnyEyQjw9Z1DDPGMWQRwi0OjohHrtEYHVuXhN5KcS79h_8V4ojhMHV3KFaj_0b9tzezlByrZHtHWRW9ylLPj0p5gNC4e3JKTW_ys2SnXKFMemoEu2wPbZ-lkwWTU1X2maBc1CY2161BNVcg3Z7anJS4QUGz6cB"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-on-surface">Shahi Mutton Biryani</h3>
+<span class="font-bold text-primary">₹749</span>
+</div>
+<p class="text-caption text-on-surface-variant mb-sm">Aged Basmati, Saffron, Hand-picked Spices</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-xs bg-surface-container rounded-full px-2 py-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-primary-container/10 text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="w-6 text-center font-bold">1</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-primary-container/10 text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="premium-card rounded-xl p-md flex gap-md items-center group">
+<div class="w-24 h-24 rounded-lg overflow-hidden shrink-0 shadow-sm">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Artisanal Butter Chicken served in a pristine white porcelain bowl, garnished with a swirl of fresh cream and chopped cilantro. The sauce is a rich, vibrant tomato-orange color with a velvety texture. Soft side-lighting creates elegant highlights on the creamy surface, capturing the luxurious and comforting mood of heritage Indian cuisine." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm0wawihAa7FgRLcwbHNaigAw_tMPbtakzYN0JC8ahXel4D7TUT3p-WZjAmyTtTpEEgbiKSdZDfdB1RudqEI4JhZ1rPN5IsmRqzHxJDTOoxiD1JUzrLDtRG_uLghQ5sOHe7ehQY3HwGMZPpGZ6CKVydJwS5fuCAj_QO7g5XCms9xQnLvMu8kCcI8SSOI-HmbTKGAhqJSPYMu1g-Q3V8SUm9aj03anuf5yue4N2A6FeT8XFfAP8thE0mqD4wVDD0Jsfr16uazKO8WCb"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-on-surface">Murgh Makhani</h3>
+<span class="font-bold text-primary">₹599</span>
+</div>
+<p class="text-caption text-on-surface-variant mb-sm">Chargrilled chicken in velvety tomato gravy</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-xs bg-surface-container rounded-full px-2 py-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-primary-container/10 text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="w-6 text-center font-bold">1</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-primary-container/10 text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="premium-card rounded-xl p-md flex gap-md items-center group">
+<div class="w-24 h-24 rounded-lg overflow-hidden shrink-0 shadow-sm">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A stack of golden-brown garlic naans, freshly baked in a tandoor with visible char spots and glistening melted butter. Finely chopped garlic and cilantro are scattered across the top. The image is taken from a low angle to show the fluffy texture and layers, set in a warm, atmospheric kitchen environment with soft ambient glow." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI5Lp5mpVa41fq1M-UMB0aKOVjaLvdlSpE_GO1jxN3skVUjjMKOni7bQN3adEaWUlVPTw8a0mtvzp92PBU3RAv-_g17F-BHNKIWeWQs88EyVoaJRsXEGFNQZFMb26E2FyohaUORYEDzC0gOzGEQk3F1PbsBwGx2w5fVjoxXPgVdYEXKNhHoA6Xb1gSNlKx1YZXjL0Lrvax0b-91cYEFvo__eizwA_3e2CyVhPkHc2mgKUvoDgV0vxzP_P7igtH_4DDkK_zI3xfGMgn"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-on-surface">Garlic Butter Naan</h3>
+<span class="font-bold text-primary">₹180</span>
+</div>
+<p class="text-caption text-on-surface-variant mb-sm">Set of 2 • Hand-stretched Tandoori bread</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-xs bg-surface-container rounded-full px-2 py-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-primary-container/10 text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="w-6 text-center font-bold">2</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-primary-container/10 text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Delivery Details -->
+<section>
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Delivery Information</h2>
+</div>
+<div class="premium-card rounded-2xl p-lg grid grid-cols-1 md:grid-cols-2 gap-md relative overflow-hidden">
+<!-- Spice texture overlay internal -->
+<div class="absolute inset-0 spice-texture pointer-events-none"></div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-md font-label-md text-secondary uppercase tracking-wider">Full Name</label>
+<input class="form-input-minimal p-2" placeholder="e.g. Arjun Vasam" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-md font-label-md text-secondary uppercase tracking-wider">Phone Number</label>
+<input class="form-input-minimal p-2" placeholder="+91 98765 43210" type="tel"/>
+</div>
+<div class="md:col-span-2 flex flex-col gap-xs">
+<label class="text-label-md font-label-md text-secondary uppercase tracking-wider">Delivery Address</label>
+<input class="form-input-minimal p-2" placeholder="Street name, Apartment, Suite" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-md font-label-md text-secondary uppercase tracking-wider">Landmark</label>
+<input class="form-input-minimal p-2" placeholder="Near Central Park" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-md font-label-md text-secondary uppercase tracking-wider">City</label>
+<input class="form-input-minimal p-2" placeholder="Hyderabad" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-md font-label-md text-secondary uppercase tracking-wider">Pincode</label>
+<input class="form-input-minimal p-2" placeholder="500001" type="text"/>
+</div>
+</div>
+</section>
+<!-- Section: Delivery Slots -->
+<section>
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Preferred Slot</h2>
+</div>
+<div class="flex flex-col gap-md">
+<div class="flex overflow-x-auto gap-sm pb-2 scrollbar-hide">
+<button class="shrink-0 flex flex-col items-center justify-center w-20 h-24 rounded-xl border-2 border-primary-container bg-primary-container text-on-primary-container shadow-lg transition-transform active:scale-95">
+<span class="text-caption">Today</span>
+<span class="text-headline-md font-bold">14</span>
+<span class="text-caption">Oct</span>
+</button>
+<button class="shrink-0 flex flex-col items-center justify-center w-20 h-24 rounded-xl border-2 border-outline-variant hover:border-primary transition-colors bg-surface-container-lowest active:scale-95">
+<span class="text-caption">Tue</span>
+<span class="text-headline-md font-bold">15</span>
+<span class="text-caption">Oct</span>
+</button>
+<button class="shrink-0 flex flex-col items-center justify-center w-20 h-24 rounded-xl border-2 border-outline-variant hover:border-primary transition-colors bg-surface-container-lowest active:scale-95">
+<span class="text-caption">Wed</span>
+<span class="text-headline-md font-bold">16</span>
+<span class="text-caption">Oct</span>
+</button>
+<button class="shrink-0 flex flex-col items-center justify-center w-20 h-24 rounded-xl border-2 border-outline-variant hover:border-primary transition-colors bg-surface-container-lowest active:scale-95">
+<span class="text-caption">Thu</span>
+<span class="text-headline-md font-bold">17</span>
+<span class="text-caption">Oct</span>
+</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-sm">
+<label class="flex items-center justify-center gap-xs p-md border-2 border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary-container/5">
+<input checked="" class="hidden" name="slot" type="radio"/>
+<span class="text-label-md">12:30 PM - 1:30 PM</span>
+</label>
+<label class="flex items-center justify-center gap-xs p-md border-2 border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary-container/5">
+<input class="hidden" name="slot" type="radio"/>
+<span class="text-label-md">7:00 PM - 8:00 PM</span>
+</label>
+<label class="flex items-center justify-center gap-xs p-md border-2 border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary-container/5">
+<input class="hidden" name="slot" type="radio"/>
+<span class="text-label-md">8:30 PM - 9:30 PM</span>
+</label>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Summary & Payment -->
+<div class="lg:col-span-5">
+<div class="sticky top-24 flex flex-col gap-gutter">
+<!-- Coupon Card -->
+<div class="premium-card rounded-2xl p-md flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary">confirmation_number</span>
+<input class="flex-grow bg-transparent border-none focus:ring-0 text-body-md uppercase font-bold tracking-widest placeholder:normal-case placeholder:font-normal" placeholder="Apply Promo Code" type="text"/>
+<button class="text-primary font-bold uppercase text-label-md tracking-widest hover:underline transition-all">Apply</button>
+</div>
+<!-- Summary Card -->
+<div class="premium-card rounded-3xl p-lg flex flex-col gap-md shadow-lg relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 border-8 border-primary/5 rounded-full"></div>
+<h2 class="font-headline-lg text-headline-lg text-primary border-b border-outline-variant pb-md">Bill Details</h2>
+<div class="flex flex-col gap-sm">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Item Total</span>
+<span>₹1,528</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Taxes &amp; Charges (18%)</span>
+<span>₹275</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Delivery Fee</span>
+<span class="text-secondary font-bold uppercase tracking-tighter">Free</span>
+</div>
+<div class="flex justify-between items-center text-error font-medium">
+<span>Discount</span>
+<span>-₹100</span>
+</div>
+</div>
+<div class="border-t border-dashed border-outline pt-md mt-sm flex justify-between items-center">
+<span class="font-headline-md text-headline-md text-primary">To Pay</span>
+<span class="font-display-lg-mobile text-display-lg-mobile text-primary">₹1,703</span>
+</div>
+<!-- Payment Methods -->
+<div class="mt-lg">
+<h3 class="text-label-md font-label-md text-secondary uppercase tracking-widest mb-md">Payment Method</h3>
+<div class="flex flex-col gap-sm">
+<label class="flex items-center gap-md p-md border-2 border-outline-variant rounded-2xl cursor-pointer hover:border-primary transition-all has-[:checked]:border-primary has-[:checked]:bg-primary-container/5 group">
+<input checked="" class="w-5 h-5 text-primary focus:ring-primary" name="payment" type="radio"/>
+<div class="flex-grow flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-bold">Online Payment</span>
+<span class="text-caption text-on-surface-variant">Cards, UPI, Netbanking</span>
+</div>
+<!-- Razorpay Branding Placeholder (SVG Logic) -->
+<div class="flex flex-col items-end opacity-60 group-hover:opacity-100 transition-opacity">
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Powered by</span>
+<span class="font-display-lg-mobile text-[16px] text-blue-800 italic">Razorpay</span>
+</div>
+</div>
+</label>
+<label class="flex items-center gap-md p-md border-2 border-outline-variant rounded-2xl cursor-pointer hover:border-primary transition-all has-[:checked]:border-primary has-[:checked]:bg-primary-container/5">
+<input class="w-5 h-5 text-primary focus:ring-primary" name="payment" type="radio"/>
+<div class="flex flex-col">
+<span class="font-bold">Cash on Delivery</span>
+<span class="text-caption text-on-surface-variant">Pay when food arrives</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Final Action Button -->
+<button class="btn-primary-red w-full py-lg rounded-2xl font-bold uppercase tracking-widest text-label-md mt-md flex items-center justify-center gap-sm shadow-xl hover:-translate-y-1 active:scale-95">
+                            Place Order
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-[10px] text-center text-on-surface-variant mt-sm px-md">
+                            By placing the order, you agree to Vasam Vantalu's Terms of Service and Privacy Policy.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only Shell Implementation) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-t border-outline-variant/20 flex justify-around items-center px-4 pb-4 pt-2 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="text-label-md">Menu</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+<span class="text-label-md">Cart</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md">Profile</span>
+</div>
+</nav>
+<!-- Footer -->
+<footer class="w-full px-margin-mobile py-lg flex flex-col gap-md bg-surface-container-highest border-t border-outline-variant mt-xl">
+<div class="flex flex-col md:flex-row justify-between items-center gap-md max-w-container-max mx-auto w-full">
+<span class="font-headline-md text-headline-md text-primary">Vasam Vantalu</span>
+<div class="flex gap-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-caption text-caption" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-caption text-caption" href="#">Menu</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-caption text-caption" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-caption text-caption" href="#">Contact</a>
+</div>
+</div>
+<p class="text-center font-caption text-caption text-on-surface-variant/70 border-t border-outline-variant/10 pt-md">
+            © 2024 Vasam Vantalu. Heritage Modernity in every bite.
+        </p>
+</footer>
+<script>
+        // Micro-interactions for quantity buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // Simple ripple-like effect check
+                if(this.classList.contains('active:scale-95')) {
+                    // Logic already handled by tailwind classes
+                }
+            });
+        });
+
+        // Form focus visualization (Vanilla JS helper if needed)
+        const inputs = document.querySelectorAll('.form-input-minimal');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('label').classList.replace('text-secondary', 'text-primary');
+            });
+            input.addEventListener('blur', () => {
+                if(!input.value) {
+                    input.parentElement.querySelector('label').classList.replace('text-primary', 'text-secondary');
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Admin Dashboard | Vasam Vantalu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(200, 155, 60, 0.1);
+    }
+
+    .btn-primary-red {
+      background-color: #610000;
+      color: #ffdea4;
+      transition: all 0.3s ease;
+    }
+    .btn-primary-red:hover {
+      background-color: #8b0000;
+      box-shadow: 0 0 10px rgba(139, 0, 0, 0.3);
+    }
+  </style>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#3d2c2a",
+            "surface-tint": "#b52619",
+            "secondary": "#7b5900",
+            "on-error": "#ffffff",
+            "surface": "#fff8f6",
+            "outline": "#8e706b",
+            "on-surface": "#261816",
+            "error-container": "#ffdad6",
+            "primary-container": "#8b0000",
+            "tertiary-fixed": "#f7dcdc",
+            "inverse-on-surface": "#ffedea",
+            "on-primary-fixed": "#410000",
+            "on-secondary-fixed": "#261900",
+            "surface-bright": "#fff8f6",
+            "surface-container": "#ffe9e6",
+            "on-background": "#261816",
+            "secondary-fixed": "#ffdea4",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#dac1c0",
+            "error": "#ba1a1a",
+            "on-tertiary-container": "#c2a9a9",
+            "surface-container-low": "#fff0ee",
+            "surface-container-lowest": "#ffffff",
+            "secondary-container": "#fcca66",
+            "tertiary-container": "#503e3e",
+            "outline-variant": "#e3beb8",
+            "primary-fixed": "#ffdad4",
+            "on-tertiary-fixed": "#261818",
+            "surface-container-highest": "#f8dcd8",
+            "surface-container-high": "#fee2dd",
+            "secondary-fixed-dim": "#f0bf5c",
+            "background": "#fff8f6",
+            "on-primary-container": "#ff907f",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#554242",
+            "tertiary": "#382828",
+            "on-primary-fixed-variant": "#920703",
+            "primary": "#610000",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#f8dcd8",
+            "on-secondary-container": "#755400",
+            "on-surface-variant": "#5a403c",
+            "surface-dim": "#efd4d0",
+            "on-secondary-fixed-variant": "#5d4200",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#ffb4a8",
+            "primary-fixed-dim": "#ffb4a8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "base": "8px",
+            "md": "24px",
+            "sm": "12px",
+            "margin-mobile": "16px",
+            "xl": "80px",
+            "container-max": "1280px",
+            "gutter": "24px",
+            "lg": "48px",
+            "xs": "4px"
+          },
+          "fontFamily": {
+            "headline-md": ["EB Garamond"],
+            "display-lg-mobile": ["EB Garamond"],
+            "display-lg": ["EB Garamond"],
+            "headline-lg": ["EB Garamond"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "caption": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+            "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+            "display-lg": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+            "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "label-md": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+  <script src="shared.js"></script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden flex h-screen">
+  
+  <!-- Sidebar Navigation -->
+  <aside class="w-72 bg-surface dark:bg-inverse-surface border-r border-outline-variant/10 p-6 flex flex-col gap-8 flex-shrink-0">
+    <div class="flex items-center gap-sm">
+      <span class="material-symbols-outlined text-primary text-3xl" data-icon="restaurant">restaurant</span>
+      <div>
+        <span class="font-headline-md text-headline-md text-primary block leading-tight">Vasam Vantalu</span>
+        <span class="text-caption text-secondary tracking-widest font-semibold uppercase">Admin Panel</span>
+      </div>
+    </div>
+    
+    <nav class="flex flex-col gap-sm flex-1">
+      <button onclick="switchTab('analytics')" id="btn-analytics" class="tab-button flex items-center gap-md px-md py-4 rounded-xl font-label-md text-label-md text-primary bg-primary-container/10 active:scale-95 duration-200 w-full text-left">
+        <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+        Analytics &amp; Monitor
+      </button>
+      <button onclick="switchTab('inventory')" id="btn-inventory" class="tab-button flex items-center gap-md px-md py-4 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-primary-container/5 active:scale-95 duration-200 w-full text-left">
+        <span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+        Menu Inventory
+      </button>
+      <button onclick="switchTab('orders')" id="btn-orders" class="tab-button flex items-center gap-md px-md py-4 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-primary-container/5 active:scale-95 duration-200 w-full text-left">
+        <span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+        All Orders Log
+      </button>
+      <a href="index.html" class="flex items-center gap-md px-md py-4 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-primary-container/5 active:scale-95 duration-200 w-full">
+        <span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+        Go to Website
+      </a>
+    </nav>
+
+    <div class="border-t border-outline-variant/15 pt-md flex items-center gap-sm">
+      <div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold">A</div>
+      <div>
+        <h4 class="font-label-md text-on-surface">Store Admin</h4>
+        <p class="text-caption text-on-surface-variant">Catering Head</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 overflow-y-auto bg-surface-container-low/30 p-8">
+    
+    <!-- View: Analytics Dashboard -->
+    <div id="view-analytics" class="space-y-8 tab-content">
+      <div class="flex justify-between items-center">
+        <div>
+          <h2 class="font-headline-lg text-headline-lg text-primary">Overview</h2>
+          <p class="text-on-surface-variant text-body-md">Live monitoring of your kitchen sales and status.</p>
+        </div>
+        <div class="flex items-center gap-sm bg-surface p-2 rounded-xl border border-outline-variant/10 shadow-sm">
+          <span class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></span>
+          <span class="font-label-md text-caption text-on-surface-variant">Catering Kitchen Live</span>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+        <div class="glass-card p-base rounded-2xl">
+          <span class="text-caption text-on-surface-variant uppercase tracking-wider font-semibold block mb-2">Total Revenue</span>
+          <div class="flex justify-between items-end">
+            <span id="stat-revenue" class="font-headline-md text-3xl font-bold text-primary">₹0</span>
+            <span class="text-green-600 text-caption font-bold flex items-center gap-xs"><span class="material-symbols-outlined text-sm">trending_up</span>+12.4%</span>
+          </div>
+        </div>
+        <div class="glass-card p-base rounded-2xl">
+          <span class="text-caption text-on-surface-variant uppercase tracking-wider font-semibold block mb-2">Total Orders</span>
+          <div class="flex justify-between items-end">
+            <span id="stat-orders" class="font-headline-md text-3xl font-bold text-primary">0</span>
+            <span class="text-green-600 text-caption font-bold flex items-center gap-xs"><span class="material-symbols-outlined text-sm">trending_up</span>+8.2%</span>
+          </div>
+        </div>
+        <div class="glass-card p-base rounded-2xl">
+          <span class="text-caption text-on-surface-variant uppercase tracking-wider font-semibold block mb-2">Active Products</span>
+          <div class="flex justify-between items-end">
+            <span id="stat-products" class="font-headline-md text-3xl font-bold text-primary">0</span>
+            <span class="text-secondary text-caption font-bold">Signature</span>
+          </div>
+        </div>
+        <div class="glass-card p-base rounded-2xl">
+          <span class="text-caption text-on-surface-variant uppercase tracking-wider font-semibold block mb-2">Unique Customers</span>
+          <div class="flex justify-between items-end">
+            <span id="stat-customers" class="font-headline-md text-3xl font-bold text-primary">0</span>
+            <span class="text-green-600 text-caption font-bold flex items-center gap-xs"><span class="material-symbols-outlined text-sm">trending_up</span>+15%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Overview layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter items-start">
+        
+        <!-- Live Kitchen Monitor -->
+        <div class="col-span-1 lg:col-span-2 glass-card p-lg rounded-2xl space-y-md">
+          <h3 class="font-headline-md text-headline-md text-primary">Live Kitchen Monitor</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant/20 text-caption text-on-surface-variant uppercase font-semibold">
+                  <th class="py-3 px-4">Order ID</th>
+                  <th class="py-3 px-4">Customer</th>
+                  <th class="py-3 px-4">Items</th>
+                  <th class="py-3 px-4">Total</th>
+                  <th class="py-3 px-4 text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="recent-orders-tbody" class="text-body-md text-on-surface-variant divide-y divide-outline-variant/10">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Decorative Revenue Distribution -->
+        <div class="glass-card p-lg rounded-2xl space-y-md">
+          <h3 class="font-headline-md text-headline-md text-primary">Revenue Trends</h3>
+          <div class="space-y-4 pt-4">
+            <div>
+              <div class="flex justify-between text-caption font-bold mb-1 text-on-surface-variant">
+                <span>Veg Specialties</span>
+                <span id="trend-veg-percent">65%</span>
+              </div>
+              <div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+                <div class="bg-green-600 h-full rounded-full" style="width: 65%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-caption font-bold mb-1 text-on-surface-variant">
+                <span>Non-Veg Staples</span>
+                <span id="trend-nonveg-percent">35%</span>
+              </div>
+              <div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+                <div class="bg-primary h-full rounded-full" style="width: 35%;"></div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-outline-variant/10 flex items-center justify-between text-caption text-on-surface-variant">
+              <span>Orders Completed Today</span>
+              <span class="font-bold text-primary" id="trend-completed-today">3</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- View: Menu Inventory Management -->
+    <div id="view-inventory" class="space-y-8 tab-content hidden">
+      <div class="flex justify-between items-center">
+        <div>
+          <h2 class="font-headline-lg text-headline-lg text-primary">Menu Inventory</h2>
+          <p class="text-on-surface-variant text-body-md">Manage signature dishes, pricing, and availability.</p>
+        </div>
+        <button onclick="openProductModal()" class="btn-primary-red px-6 py-3 rounded-xl font-label-md text-label-md flex items-center gap-xs shadow-md">
+          <span class="material-symbols-outlined text-[18px]">add</span> Add Dish
+        </button>
+      </div>
+
+      <!-- Inventory Grid -->
+      <div id="inventory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+
+    <!-- View: All Orders Log -->
+    <div id="view-orders" class="space-y-8 tab-content hidden">
+      <div>
+        <h2 class="font-headline-lg text-headline-lg text-primary">All Orders Log</h2>
+        <p class="text-on-surface-variant text-body-md">Audit and search through all orders placed on the frontend.</p>
+      </div>
+
+      <div class="glass-card p-lg rounded-2xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant/20 text-caption text-on-surface-variant uppercase font-semibold">
+                <th class="py-3 px-4">Order ID</th>
+                <th class="py-3 px-4">Date/Time</th>
+                <th class="py-3 px-4">Customer Info</th>
+                <th class="py-3 px-4">Delivery Address</th>
+                <th class="py-3 px-4">Items Ordered</th>
+                <th class="py-3 px-4">Total Pay</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="all-orders-tbody" class="text-body-md text-on-surface-variant divide-y divide-outline-variant/10">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Product Modal (Add/Edit) -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-surface max-w-lg w-full rounded-2xl p-8 shadow-2xl border border-outline-variant/20 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-6">
+        <h3 id="product-modal-title" class="font-headline-md text-headline-md text-primary">Add New Dish</h3>
+        <button onclick="closeProductModal()" class="text-outline-variant hover:text-primary transition-colors">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      
+      <form id="product-form" onsubmit="handleProductSubmit(event)" class="space-y-md text-body-md text-on-surface">
+        <input type="hidden" id="modal-product-id" value=""/>
+        
+        <div>
+          <label class="block text-caption text-on-surface-variant mb-1" for="modal-dish-name">Dish Name *</label>
+          <input id="modal-dish-name" class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary" required type="text" placeholder="e.g. Hyderabadi Haleem"/>
+        </div>
+
+        <div class="grid grid-cols-2 gap-md">
+          <div>
+            <label class="block text-caption text-on-surface-variant mb-1" for="modal-dish-category">Category *</label>
+            <select id="modal-dish-category" class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary">
+              <option value="Veg Curries">Veg Curries</option>
+              <option value="Rice & Pulao">Rice &amp; Pulao</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Non-Veg">Non-Veg</option>
+              <option value="Desserts">Desserts</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-caption text-on-surface-variant mb-1" for="modal-dish-type">Type *</label>
+            <select id="modal-dish-type" class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary">
+              <option value="VEG">VEG (Vegetarian)</option>
+              <option value="NON-VEG">NON-VEG (Non-Vegetarian)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-md">
+          <div>
+            <label class="block text-caption text-on-surface-variant mb-1" for="modal-dish-price">Price (₹) *</label>
+            <input id="modal-dish-price" class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary" required type="number" min="0" placeholder="e.g. 500"/>
+          </div>
+          <div>
+            <label class="block text-caption text-on-surface-variant mb-1" for="modal-dish-unit">Pricing Unit *</label>
+            <input id="modal-dish-unit" class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary" required type="text" placeholder="e.g. kg, platter, 6pc"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-caption text-on-surface-variant mb-1" for="modal-dish-image">Image URL</label>
+          <input id="modal-dish-image" class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary" type="url" placeholder="https://example.com/image.jpg"/>
+        </div>
+
+        <div>
+          <label class="block text-caption text-on-surface-variant mb-1" for="modal-dish-description">Description *</label>
+          <textarea id="modal-dish-description" class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary h-20" required placeholder="Describe ingredients, flavor, prep notes..."></textarea>
+        </div>
+
+        <div class="pt-4 flex gap-md justify-end">
+          <button type="button" onclick="closeProductModal()" class="px-6 py-3 rounded-xl border border-outline-variant text-on-surface hover:bg-primary-container/5 active:scale-95 duration-200">Cancel</button>
+          <button type="submit" class="btn-primary-red px-6 py-3 rounded-xl font-label-md active:scale-95 duration-200">Save Dish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Auto-load analytics, orders, products
+      renderAnalytics();
+      renderOrdersLog();
+      renderInventory();
+    });
+
+    function switchTab(tabId) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+      document.querySelectorAll('.tab-button').forEach(btn => {
+        btn.className = 'tab-button flex items-center gap-md px-md py-4 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-primary-container/5 active:scale-95 duration-200 w-full text-left';
+      });
+
+      // Show selected
+      document.getElementById(`view-${tabId}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.className = 'tab-button flex items-center gap-md px-md py-4 rounded-xl font-label-md text-label-md text-primary bg-primary-container/10 active:scale-95 duration-200 w-full text-left';
+      }
+
+      // Rerender active contents
+      if (tabId === 'analytics') {
+        renderAnalytics();
+      } else if (tabId === 'inventory') {
+        renderInventory();
+      } else if (tabId === 'orders') {
+        renderOrdersLog();
+      }
+    }
+
+    function renderAnalytics() {
+      const orders = getOrders();
+      const products = getProducts();
+      
+      const nonCancelledOrders = orders.filter(o => o.status !== 'Cancelled');
+      const totalRevenue = nonCancelledOrders.reduce((sum, o) => sum + o.total, 0);
+      const activeOrdersCount = orders.filter(o => o.status === 'Pending' || o.status === 'Preparing').length;
+      
+      // Calculate customers
+      const customerSet = new Set(orders.map(o => o.phone));
+
+      document.getElementById('stat-revenue').innerText = `₹${totalRevenue.toLocaleString()}`;
+      document.getElementById('stat-orders').innerText = orders.length;
+      document.getElementById('stat-products').innerText = products.length;
+      document.getElementById('stat-customers').innerText = customerSet.size;
+
+      // Render recent orders table (Max 5)
+      const tbody = document.getElementById('recent-orders-tbody');
+      tbody.innerHTML = '';
+      
+      const recent = orders.slice(0, 5);
+      if (recent.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-outline-variant">No orders placed yet.</td></tr>`;
+        return;
+      }
+
+      recent.forEach(order => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-primary-container/5 transition-colors';
+        
+        let statusBadge = '';
+        if (order.status === 'Pending') {
+          statusBadge = `<span class="bg-yellow-100 text-yellow-800 text-[11px] font-bold px-2.5 py-1 rounded-full">Pending</span>`;
+        } else if (order.status === 'Preparing') {
+          statusBadge = `<span class="bg-blue-100 text-blue-800 text-[11px] font-bold px-2.5 py-1 rounded-full">Preparing</span>`;
+        } else if (order.status === 'Delivered') {
+          statusBadge = `<span class="bg-green-100 text-green-800 text-[11px] font-bold px-2.5 py-1 rounded-full">Delivered</span>`;
+        } else {
+          statusBadge = `<span class="bg-red-100 text-red-800 text-[11px] font-bold px-2.5 py-1 rounded-full">Cancelled</span>`;
+        }
+
+        tr.innerHTML = `
+          <td class="py-4 px-4 font-bold text-primary">${order.id}</td>
+          <td class="py-4 px-4">
+            <span class="block font-semibold text-on-surface">${order.customer}</span>
+            <span class="text-caption text-outline">${order.phone}</span>
+          </td>
+          <td class="py-4 px-4 max-w-[200px] truncate" title="${order.items}">${order.items}</td>
+          <td class="py-4 px-4 font-bold">₹${order.total.toLocaleString()}</td>
+          <td class="py-4 px-4 text-center">${statusBadge}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Update Veg/Nonveg percentage
+      let vegTotal = 0;
+      let nonVegTotal = 0;
+      
+      products.forEach(p => {
+        if (p.type.toUpperCase() === 'VEG') vegTotal++;
+        else nonVegTotal++;
+      });
+      
+      const totalP = vegTotal + nonVegTotal;
+      if (totalP > 0) {
+        const vegPct = Math.round((vegTotal / totalP) * 100);
+        const nonVegPct = 100 - vegPct;
+        document.getElementById('trend-veg-percent').innerText = `${vegPct}%`;
+        document.getElementById('trend-nonveg-percent').innerText = `${nonVegPct}%`;
+      }
+      
+      // Trend completed orders today
+      const completedToday = orders.filter(o => {
+        const orderDate = new Date(o.timestamp);
+        const today = new Date();
+        return o.status === 'Delivered' && 
+               orderDate.getDate() === today.getDate() &&
+               orderDate.getMonth() === today.getMonth() &&
+               orderDate.getFullYear() === today.getFullYear();
+      }).length;
+      document.getElementById('trend-completed-today').innerText = completedToday;
+    }
+
+    function renderOrdersLog() {
+      const orders = getOrders();
+      const tbody = document.getElementById('all-orders-tbody');
+      tbody.innerHTML = '';
+
+      if (orders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-outline-variant">No orders log available.</td></tr>`;
+        return;
+      }
+
+      orders.forEach(order => {
+        const dateStr = new Date(order.timestamp).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-primary-container/5 transition-colors align-top';
+        
+        tr.innerHTML = `
+          <td class="py-4 px-4 font-bold text-primary">${order.id}</td>
+          <td class="py-4 px-4 text-caption text-on-surface-variant font-medium">${dateStr}</td>
+          <td class="py-4 px-4">
+            <span class="block font-semibold text-on-surface">${order.customer}</span>
+            <span class="text-caption text-outline font-medium">${order.phone}</span>
+          </td>
+          <td class="py-4 px-4 text-caption max-w-[150px] leading-relaxed text-on-surface-variant">${order.address}</td>
+          <td class="py-4 px-4 max-w-[200px] truncate font-medium" title="${order.items}">${order.items}</td>
+          <td class="py-4 px-4 font-bold">₹${order.total.toLocaleString()}</td>
+          <td class="py-4 px-4">
+            <select onchange="updateOrderStatus('${order.id}', this.value)" class="bg-surface-container-high border border-outline-variant/30 rounded-lg text-caption font-bold text-on-surface-variant py-1 focus:ring-primary focus:border-primary">
+              <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option value="Preparing" ${order.status === 'Preparing' ? 'selected' : ''}>Preparing</option>
+              <option value="Delivered" ${order.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+              <option value="Cancelled" ${order.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+            </select>
+          </td>
+          <td class="py-4 px-4 text-center">
+            <button onclick="deleteOrder('${order.id}')" class="text-outline hover:text-error transition-colors p-1" title="Delete Order">
+              <span class="material-symbols-outlined">delete</span>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const orders = getOrders();
+      const order = orders.find(o => o.id === orderId);
+      if (order) {
+        order.status = newStatus;
+        saveOrders(orders);
+        renderAnalytics(); // Recalculate sales cards
+      }
+    }
+
+    function deleteOrder(orderId) {
+      if (confirm(`Are you sure you want to delete Order ${orderId} permanently?`)) {
+        let orders = getOrders();
+        orders = orders.filter(o => o.id !== orderId);
+        saveOrders(orders);
+        renderOrdersLog();
+        renderAnalytics();
+      }
+    }
+
+    function renderInventory() {
+      const products = getProducts();
+      const grid = document.getElementById('inventory-grid');
+      grid.innerHTML = '';
+
+      products.forEach(product => {
+        const isVeg = product.type.toUpperCase() === 'VEG';
+        const typeColor = isVeg ? 'bg-green-600' : 'bg-primary';
+        
+        const card = document.createElement('div');
+        card.className = 'glass-card rounded-xl overflow-hidden hover:shadow-lg transition-all flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="h-44 bg-surface-container bg-cover bg-center relative" style="background-image: url('${product.image || ''}')">
+              ${!product.image ? `
+                <div class="w-full h-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary/10 scale-[3]">restaurant</span>
+                </div>
+              ` : ''}
+              <div class="absolute top-3 right-3 ${typeColor} text-white text-[9px] px-2 py-0.5 rounded-full font-bold shadow">
+                ${product.type.toUpperCase()}
+              </div>
+            </div>
+            <div class="p-md">
+              <div class="flex justify-between items-start mb-1">
+                <h4 class="font-headline-md text-primary text-lg truncate">${product.name}</h4>
+                <span class="font-bold text-primary text-sm">₹${product.price}/${product.unit}</span>
+              </div>
+              <span class="text-caption text-secondary font-bold uppercase tracking-wider block mb-2">${product.category}</span>
+              <p class="text-on-surface-variant text-caption line-clamp-2 leading-relaxed">${product.description}</p>
+            </div>
+          </div>
+          <div class="px-md pb-md pt-2 border-t border-outline-variant/10 flex gap-sm justify-end">
+            <button onclick="editProduct('${product.id}')" class="text-outline hover:text-primary transition-colors flex items-center gap-xs text-caption font-bold">
+              <span class="material-symbols-outlined text-base">edit</span> Edit
+            </button>
+            <button onclick="deleteProduct('${product.id}')" class="text-outline hover:text-error transition-colors flex items-center gap-xs text-caption font-bold">
+              <span class="material-symbols-outlined text-base">delete</span> Delete
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openProductModal(productId = '') {
+      const modal = document.getElementById('product-modal');
+      const title = document.getElementById('product-modal-title');
+      const form = document.getElementById('product-form');
+      
+      form.reset();
+      document.getElementById('modal-product-id').value = productId;
+      
+      if (productId) {
+        title.innerText = 'Edit Menu Item';
+        const products = getProducts();
+        const product = products.find(p => p.id === productId);
+        if (product) {
+          document.getElementById('modal-dish-name').value = product.name;
+          document.getElementById('modal-dish-category').value = product.category;
+          document.getElementById('modal-dish-type').value = product.type;
+          document.getElementById('modal-dish-price').value = product.price;
+          document.getElementById('modal-dish-unit').value = product.unit;
+          document.getElementById('modal-dish-image').value = product.image || '';
+          document.getElementById('modal-dish-description').value = product.description;
+        }
+      } else {
+        title.innerText = 'Add New Dish';
+      }
+      
+      modal.classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    function handleProductSubmit(e) {
+      e.preventDefault();
+      
+      const productId = document.getElementById('modal-product-id').value;
+      const name = document.getElementById('modal-dish-name').value.trim();
+      const category = document.getElementById('modal-dish-category').value;
+      const type = document.getElementById('modal-dish-type').value;
+      const price = parseFloat(document.getElementById('modal-dish-price').value);
+      const unit = document.getElementById('modal-dish-unit').value.trim();
+      const image = document.getElementById('modal-dish-image').value.trim();
+      const description = document.getElementById('modal-dish-description').value.trim();
+
+      const products = getProducts();
+      
+      if (productId) {
+        // Edit existing
+        const index = products.findIndex(p => p.id === productId);
+        if (index !== -1) {
+          products[index] = { ...products[index], name, category, type, price, unit, image, description };
+        }
+      } else {
+        // Create new
+        const newId = 'dish_' + Date.now();
+        products.push({ id: newId, name, category, type, price, unit, image, description });
+      }
+
+      saveProducts(products);
+      closeProductModal();
+      renderInventory();
+      renderAnalytics(); // Recount stats
+    }
+
+    function editProduct(productId) {
+      openProductModal(productId);
+    }
+
+    function deleteProduct(productId) {
+      if (confirm('Are you sure you want to remove this dish from the menu?')) {
+        let products = getProducts();
+        products = products.filter(p => p.id !== productId);
+        saveProducts(products);
+        renderInventory();
+        renderAnalytics();
+      }
+    }
+  </script>
+</body>
+</html>
